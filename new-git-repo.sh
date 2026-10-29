@@ -5,7 +5,7 @@ if [[ $# -lt 1 ]]; then
     exit 1
 fi
 
-HOST=g2.pacew.org
+HOST="$(cat $HOME/cbin/default-git-host)"
 
 ssh eric@$HOST sh /home/eric/git/local-new-git-repo.sh "$1"
 git clone "eric@$HOST:git/$1"
