@@ -1,0 +1,14 @@
+#! /bin/bash
+
+d="`pwd`"
+
+if [[ $# -gt 0 ]]; then
+    d="$1"
+fi
+
+n=1
+if [[ $# -gt 1 ]]; then
+    n="$2"
+fi
+
+echo $d/`ls -t $d | head -$n | tail -1`
