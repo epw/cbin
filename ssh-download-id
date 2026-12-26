@@ -1,0 +1,19 @@
+#!/bin/bash
+
+if [[ $# -lt 1 ]]; then
+    echo "Usage: $0 <host> [keyfile like 'id_rsa']"
+    exit 1
+fi
+
+host="$1"; shift
+keyfile="$1"; shift
+
+if [[ -z "$keyfile" ]]; then
+    keyfile="id_rsa"
+fi
+
+pubkey=".ssh/${keyfile}.pub"
+
+echo "Copying $pubkey from $host to authorized_keys."
+
+ssh "$host" cat "$pubkey" | tee -a $HOME/.ssh/authorized_keys
